@@ -1,0 +1,11 @@
+data/raw/
+data/processed/
+*.pkl
+*.faiss
+faiss_index/
+.env
+__pycache__/
+node_modules/
+.ipynb_checkpoints/
+.DS_Store
+*.xlsx
