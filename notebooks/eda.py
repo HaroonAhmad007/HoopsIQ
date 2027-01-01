@@ -1,0 +1,126 @@
+import pandas as pd
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import seaborn as sns
+from pathlib import Path
+
+sns.set_theme(style="whitegrid")
+out = Path("docs/charts")
+out.mkdir(parents=True, exist_ok=True)
+
+g = pd.read_csv("data/processed/games_clean.csv", parse_dates=["gameDate"])
+m = pd.read_csv("data/processed/model_data.csv", parse_dates=["gameDate"])
+t = pd.read_csv("data/raw/TeamStatistics.csv", usecols=["gameDate", "gameType", "threePointersAttempted", "teamId"], low_memory=False)
+t["gameDate"] = pd.to_datetime(t["gameDate"], errors="coerce")
+t = t[(t["gameType"] == "Regular Season") & (t["gameDate"] >= "2015-10-27")].copy()
+t["season"] = np.where(t["gameDate"].dt.month >= 9, t["gameDate"].dt.year, t["gameDate"].dt.year - 1)
+t["season"] = t["season"].astype(str) + "-" + (t["season"] + 1).astype(str).str[2:]
+
+fig, ax = plt.subplots(figsize=(11, 5))
+hw = g.groupby("season")["homeWin"].mean().reset_index()
+sns.barplot(data=hw, x="season", y="homeWin", color="#4C72B0", ax=ax)
+ax.axhline(g["homeWin"].mean(), color="red", linestyle="--", label=f"Overall {g['homeWin'].mean():.1%}")
+ax.set_title("Home Win Rate by Season (2015-16 to Present)")
+ax.set_ylabel("Home Win Rate")
+ax.tick_params(axis="x", rotation=45)
+ax.legend()
+fig.tight_layout()
+fig.savefig(out / "01_home_win_by_season.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+g["totalScore"] = g["homeScore"] + g["awayScore"]
+sns.histplot(g["totalScore"], bins=30, kde=True, color="#55A868", ax=ax)
+ax.set_title("Distribution of Combined Game Points")
+ax.set_xlabel("Total Points (Home + Away)")
+fig.tight_layout()
+fig.savefig(out / "02_total_points_distribution.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+scores = pd.concat([
+    g[["homeScore"]].rename(columns={"homeScore": "Score"}).assign(Side="Home"),
+    g[["awayScore"]].rename(columns={"awayScore": "Score"}).assign(Side="Away")
+])
+sns.boxplot(data=scores, x="Side", y="Score", palette="Set2", ax=ax)
+ax.set_title("Home vs Away Score Comparison")
+fig.tight_layout()
+fig.savefig(out / "03_home_vs_away_score_boxplot.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+rd = m.groupby("home_rest_days")["homeWin"].mean().reset_index()
+sns.barplot(data=rd, x="home_rest_days", y="homeWin", color="#C44E52", ax=ax)
+ax.set_title("Home Win Rate by Home Rest Days")
+ax.set_xlabel("Days Since Home Team's Previous Game")
+ax.set_ylabel("Home Win Rate")
+fig.tight_layout()
+fig.savefig(out / "04_rest_days_vs_win.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.kdeplot(data=m, x="win_pct_diff_10", hue="homeWin", fill=True, common_norm=False, palette={0: "#C44E52", 1: "#4C72B0"}, ax=ax)
+ax.set_title("Rolling 10-Game Win% Difference vs Match Outcome")
+ax.set_xlabel("Home Win% (last 10) minus Away Win% (last 10)")
+fig.tight_layout()
+fig.savefig(out / "05_rolling_form_vs_win.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+m["h2h_bin"] = pd.cut(m["h2h_home_win_pct"], bins=[-0.01, 0.25, 0.5, 0.75, 1.0], labels=["0-25%", "25-50%", "50-75%", "75-100%"])
+h2h = m.groupby("h2h_bin", observed=False)["homeWin"].mean().reset_index()
+sns.barplot(data=h2h, x="h2h_bin", y="homeWin", color="#8172B3", ax=ax)
+ax.set_title("Historical Head-to-Head Home Win% vs Actual Home Win Rate")
+ax.set_xlabel("Prior Head-to-Head Home Win% Bin")
+ax.set_ylabel("Actual Home Win Rate")
+fig.tight_layout()
+fig.savefig(out / "06_h2h_win_rates.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(10, 8))
+num_cols = ["homeWin", "neutral_site", "home_rest_days", "away_rest_days", "home_win_10", "away_win_10", "home_diff_10", "away_diff_10", "win_pct_diff_10", "diff_diff_10", "h2h_home_win_pct"]
+corr = m[num_cols].corr()
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", center=0, ax=ax)
+ax.set_title("Feature Correlation Heatmap")
+fig.tight_layout()
+fig.savefig(out / "07_correlation_heatmap.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(11, 6))
+home_wins = g.groupby("hometeamName")["homeWin"].mean()
+team_wins = pd.concat([home_wins, 1 - g.groupby("awayteamName")["homeWin"].mean()]).groupby(level=0).mean().sort_values(ascending=False).head(15)
+sns.barplot(x=team_wins.values, y=team_wins.index, palette="viridis", ax=ax)
+ax.set_title("Top 15 Teams by Overall Win Rate (2015-16 to Present)")
+ax.set_xlabel("Win Rate")
+fig.tight_layout()
+fig.savefig(out / "08_team_win_pct.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(11, 5))
+tpa = t.groupby(["season", "teamId"])["threePointersAttempted"].mean().groupby("season").mean().reset_index()
+sns.lineplot(data=tpa, x="season", y="threePointersAttempted", marker="o", color="#DD8452", ax=ax)
+ax.set_title("Average 3-Point Attempts per Team per Game by Season")
+ax.set_ylabel("3PA per Team per Game")
+ax.tick_params(axis="x", rotation=45)
+fig.tight_layout()
+fig.savefig(out / "09_three_point_trend.png", dpi=140)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 5))
+g["era"] = np.where(g["season"].isin(["2019-20", "2020-21"]), "Bubble/COVID (2019-21)", "Normal Seasons")
+bub = g.groupby("era")["homeWin"].mean().reset_index()
+sns.barplot(data=bub, x="era", y="homeWin", palette="Set3", ax=ax)
+ax.set_title("Home Win Rate: Bubble/COVID Seasons vs Normal Seasons")
+ax.set_ylabel("Home Win Rate")
+fig.tight_layout()
+fig.savefig(out / "10_bubble_home_win_dip.png", dpi=140)
+plt.close(fig)
+
+print("Charts saved:", len(list(out.glob("*.png"))))
+print("Overall home win rate:", round(g["homeWin"].mean(), 4))
+print("Bubble/COVID home win rate:")
+print(bub.to_string(index=False))
+print("Top feature correlations with homeWin:")
+print(m[num_cols].corr()["homeWin"].sort_values(ascending=False).to_string())
