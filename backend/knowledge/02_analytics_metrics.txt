@@ -1,0 +1,5 @@
+Basketball Analytics Metrics
+Point differential is the difference between points scored and points allowed. Rolling 10-game point differential measures recent team strength better than season win percentage alone because it adjusts for margin of victory.
+Field goal percentage measures shooting efficiency from the floor. Rolling 10-game field goal percentage captures recent offensive execution.
+Rest days measure the number of days between a team's games. Back-to-back games with zero or one rest day are associated with lower shooting efficiency and slower pace.
+Head-to-head win percentage tracks prior meetings. Relative strength difference between home and away teams is usually more informative than absolute team quality.

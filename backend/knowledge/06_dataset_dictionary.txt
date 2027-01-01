@@ -1,0 +1,4 @@
+HoopsIQ Dataset Dictionary
+Dataset: Kaggle NBA Dataset Box Scores and Stats by eoinamoore, Version 590, CC0 license. Scope: regular-season games from 2015-16 onward.
+Model target: homeWin (1 if home team wins, 0 if away team wins). Baseline home-team accuracy is about 55.5 percent.
+Features: rolling 10-game win rate, rolling 10-game point differential, rolling 10-game field goal percentage, prior season win percentage, rest days, head-to-head home win percentage, neutral-site and NBA Cup flags. All rolling features use shift(1) before rolling(10) to prevent leakage.

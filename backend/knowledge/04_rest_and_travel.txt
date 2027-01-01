@@ -1,0 +1,3 @@
+Rest, Travel, and Schedule Effects
+NBA schedules include back-to-backs and road trips across time zones. Visiting teams on the second night of a back-to-back tend to score fewer points and allow more points.
+In predictive modeling, rest days and recent form are pre-game variables. Post-game variables like final score or current-game shooting percentage must never be used as inputs.

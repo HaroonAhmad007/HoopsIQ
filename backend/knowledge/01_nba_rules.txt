@@ -1,0 +1,4 @@
+NBA Game Structure and Rules
+Each NBA regular-season game consists of four 12-minute quarters. If teams are tied after regulation, five-minute overtime periods are played until a winner emerges. Regular-season teams play 82 games in a normal season, 41 at home and 41 away.
+Games can end in only a win or a loss because overtime continues until one team leads when time expires. The home team is listed second in standard box scores and wears light jerseys while the away team wears dark jerseys.
+The three-point line is 23 feet 9 inches at the arc and 22 feet in the corners. Three-point attempts have increased dramatically across the modern era.
