@@ -12,7 +12,7 @@ from rag import ask_question
 BASE = Path(__file__).resolve().parent.parent
 games = pd.read_csv(BASE / "data/processed/games_clean.csv")
 model_df = pd.read_csv(BASE / "data/processed/model_data.csv")
-players = pd.read_csv(BASE / "data/raw/Players.csv", low_memory=False)
+players = pd.read_csv(BASE / "data/processed/players_clean.csv", low_memory=False)
 with open(BASE / "backend/model.pkl", "rb") as f:
     bundle = pickle.load(f)
 with open(BASE / "docs/model_metrics.json") as f:
