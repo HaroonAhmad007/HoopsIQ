@@ -7,15 +7,13 @@ NBA Game Outcome Predictor (2015-16 season onwards)
 Kaggle NBA Dataset: Box Scores and Stats (eoinamoore), Version 590, CC0
 
 ## Step 0 - 2027-01-01
-- Created project directory structure
+- Created project directory structure and initialized Git
 - Moved 5 raw CSV files into data/raw/
-- Added .gitignore and .env.example
-- Created project log and README skeleton
+- Added .gitignore, .env.example, README.md, and docs skeletons
 
 ## Step 1 - 2027-01-01
 - Filtered Regular Season games from 2015-10-27 onward (13,601 games)
-- Removed score ties, derived homeWin, neutral_site, nba_cup flags
-- Engineered leak-free rolling features with shift(1) before rolling(10)
+- Derived homeWin, neutral_site, nba_cup and leak-free rolling features (shift before rolling)
 - Saved games_clean.csv (13,601 rows) and model_data.csv (12,156 rows)
 - Documented schema in docs/data_dictionary.md
 
@@ -30,4 +28,5 @@ Kaggle NBA Dataset: Box Scores and Stats (eoinamoore), Version 590, CC0
 - Verified grounded retrieval and source snippets
 
 ## Step 4 - 2027-01-01
-- Implemented FastAPI endpoints in backend/main.py
+- Implemented FastAPI endpoints in backend/main.py (summary, games, teams, players, predict, ask)
+- Added backend Dockerfile, requirements.txt, and processed data for deployment
