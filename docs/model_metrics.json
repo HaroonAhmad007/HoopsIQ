@@ -1,0 +1,121 @@
+{
+  "baseline_home": {
+    "train_rows": 10469,
+    "test_rows": 1230,
+    "accuracy": 0.5545,
+    "precision": 0.5545,
+    "recall": 1.0,
+    "f1": 0.7134,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        0,
+        548
+      ],
+      [
+        0,
+        682
+      ]
+    ]
+  },
+  "logistic_regression": {
+    "train_rows": 10469,
+    "test_rows": 1230,
+    "accuracy": 0.6561,
+    "precision": 0.665,
+    "recall": 0.7654,
+    "f1": 0.7117,
+    "roc_auc": 0.7033,
+    "confusion_matrix": [
+      [
+        285,
+        263
+      ],
+      [
+        160,
+        522
+      ]
+    ]
+  },
+  "random_forest": {
+    "train_rows": 10469,
+    "test_rows": 1230,
+    "accuracy": 0.661,
+    "precision": 0.6598,
+    "recall": 0.8021,
+    "f1": 0.724,
+    "roc_auc": 0.7104,
+    "confusion_matrix": [
+      [
+        266,
+        282
+      ],
+      [
+        135,
+        547
+      ]
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "diff_diff_10",
+      "importance": 0.1941
+    },
+    {
+      "feature": "win_pct_diff_10",
+      "importance": 0.1137
+    },
+    {
+      "feature": "home_diff_10",
+      "importance": 0.1112
+    },
+    {
+      "feature": "h2h_home_win_pct",
+      "importance": 0.1001
+    },
+    {
+      "feature": "home_win_pct_prior",
+      "importance": 0.0906
+    },
+    {
+      "feature": "away_diff_10",
+      "importance": 0.081
+    },
+    {
+      "feature": "away_win_pct_prior",
+      "importance": 0.0702
+    },
+    {
+      "feature": "away_fg_pct_10",
+      "importance": 0.0661
+    },
+    {
+      "feature": "home_fg_pct_10",
+      "importance": 0.058
+    },
+    {
+      "feature": "home_win_10",
+      "importance": 0.0482
+    },
+    {
+      "feature": "away_win_10",
+      "importance": 0.0338
+    },
+    {
+      "feature": "home_rest_days",
+      "importance": 0.0165
+    },
+    {
+      "feature": "away_rest_days",
+      "importance": 0.0162
+    },
+    {
+      "feature": "neutral_site",
+      "importance": 0.0003
+    },
+    {
+      "feature": "nba_cup",
+      "importance": 0.0
+    }
+  ]
+}
