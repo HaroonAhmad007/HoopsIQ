@@ -67,10 +67,10 @@ def get_games(season: str = None, team: str = None, limit: int = Query(50, le=50
 
 @app.get("/teams")
 def get_teams():
-    home = games.groupby("hometeamName")["homeWin"].agg(["mean", "count"])
+    home = games.groupby(["hometeamId", "hometeamName"])["homeWin"].agg(["mean", "count"]).reset_index()
     rows = []
-    for name, row in home.sort_values("mean", ascending=False).iterrows():
-        rows.append({"team": name, "home_win_rate": round(float(row["mean"]), 4), "games": int(row["count"])})
+    for _, row in home.sort_values("mean", ascending=False).iterrows():
+        rows.append({"teamId": int(row["hometeamId"]), "team": row["hometeamName"], "home_win_rate": round(float(row["mean"]), 4), "games": int(row["count"])})
     return rows
 
 @app.get("/players")
